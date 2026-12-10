@@ -965,6 +965,8 @@ extern int tcpm_get_remote_power_cap(struct tcpc_device *tcpc,
 extern int tcpm_inquire_select_source_cap(
 	struct tcpc_device *tcpc, struct tcpm_power_cap_val *cap_val);
 
+extern bool tcpm_inquire_usb_comm(struct tcpc_device *tcpc);
+
 /* Request TCPM to send PD Request */
 
 extern int tcpm_dpm_pd_power_swap(struct tcpc_device *tcpc,
@@ -1535,6 +1537,11 @@ static inline int tcpm_inquire_select_source_cap(
 	struct tcpc_device *tcpc, struct tcpm_power_cap_val *cap_val)
 {
 	return TCPM_ERROR_NO_IMPLEMENT;
+}
+
+static inline bool tcpm_inquire_usb_comm(struct tcpc_device *tcpc)
+{
+	return false;
 }
 
 static inline int tcpm_dpm_pd_power_swap(struct tcpc_device *tcpc,

@@ -1099,7 +1099,13 @@ int tcpm_inquire_select_source_cap(
 }
 EXPORT_SYMBOL(tcpm_inquire_select_source_cap);
 
+bool tcpm_inquire_usb_comm(struct tcpc_device *tcpc)
+{
+	struct pd_port *pd_port = &tcpc->pd_port;
 
+	return !!(pd_port->pe_data.dpm_flags & DPM_FLAGS_PARTNER_USB_COMM);
+}
+EXPORT_SYMBOL(tcpm_inquire_usb_comm);
 /* Request TCPC to send PD Request */
 
 #if CONFIG_USB_PD_BLOCK_TCPM
