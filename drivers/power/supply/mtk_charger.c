@@ -4180,7 +4180,7 @@ int chg_alg_event(struct notifier_block *notifier,
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK)
 /* prize LiuYong 20240219, modify to full time start */
-bool get_screen_on_status()
+bool get_screen_on_status(void)
 {
 	struct power_supply *psy;
 	static struct mtk_charger *info;
