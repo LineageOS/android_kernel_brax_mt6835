@@ -465,7 +465,7 @@ static int gc05a2sub_read_af_info(void)
 	return 0;
 }
 
-static int gc05a2sub_read_otp_info()
+static int gc05a2sub_read_otp_info(void)
 {
 	int ret;
 	
