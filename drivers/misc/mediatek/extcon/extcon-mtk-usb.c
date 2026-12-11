@@ -700,7 +700,7 @@ static struct platform_driver mtk_usb_extcon_driver = {
 /* prize liuyong, add for fac test, 20231024, start */
 static void delay_work_work(struct work_struct *work)
 {
-	static count = 0;
+	static int count = 0;
 	if (!primary_charger) {
 		primary_charger = get_charger_by_name("primary_chg");
 		if (!primary_charger) {
